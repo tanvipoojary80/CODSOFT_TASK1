@@ -1,0 +1,15 @@
+.pg*
+.env*
+.git
+.next
+node_modules
+docs
+screenshots
+tests
+*.md
+*.log
+*.tsbuildinfo
+*.pem
+*.key
+*.backup
+*.dump

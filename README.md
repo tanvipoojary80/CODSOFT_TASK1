@@ -120,6 +120,8 @@ The suite uses browser interactions for navigation, invalid and valid login, bot
 
 [CODSOFT_TASK1](https://github.com/tanvipoojary80/CODSOFT_TASK1) · Developed by Tanvi C P
 
+The free Neon portfolio database has been migrated and seeded. All three logins were tested against Neon through a local production build. The administrator saw 20 students, the assigned teacher saw seven and the student saw only her own profile. Public demo mode blocked changes. For this existing database, begin at step 3.
+
 ### Read-only Vercel portfolio demo
 
 1. Create a separate Neon project and an empty database named edumanage_demo. Never connect this demo to real student records. Keep both connection strings private and require TLS.
