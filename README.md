@@ -11,6 +11,28 @@ EduManage connects enrolment, class registers, exams, tuition and announcements 
 
 Keep class lists consistent across teachers, help students see what is due, and give administrators a traceable record of academic and financial changes. The app uses Next.js 15, TypeScript, React 19, Tailwind CSS, Lucide, Recharts, Node.js 24, Prisma 6, PostgreSQL 18, bcrypt, Zod and signed JWT cookies.
 
+## Screenshots
+
+| Administrator dashboard | Teacher dashboard |
+| --- | --- |
+| ![Administrator dashboard](screenshots/admin.png) | ![Teacher dashboard](screenshots/teacher.png) |
+
+| Student dashboard | Sign in |
+| --- | --- |
+| ![Student dashboard](screenshots/student.png) | ![Sign in](screenshots/login.png) |
+
+| Student management | Attendance register |
+| --- | --- |
+| ![Student management](screenshots/students.png) | ![Attendance register](screenshots/attendance.png) |
+
+| Examination schedule | Fee management |
+| --- | --- |
+| ![Examination schedule](screenshots/exams.png) | ![Fee management](screenshots/fees.png) |
+
+### Student dashboard in dark mode
+
+<img src="screenshots/mobile.png" width="320" alt="Student dashboard in dark mode">
+
 ## Run the existing Windows demo
 
 Use Node 24 and PostgreSQL 18. From the project folder check the isolated database with `pg_isready -h 127.0.0.1 -p 55439`. If stopped, start it with the first command. If the website is already running, just visit [localhost](http://localhost:3000). Use localhost exactly because the API checks the browser origin.
@@ -98,17 +120,6 @@ For example, POST /api/Attendance accepts `{"studentId":1,"assignmentId":1,"date
 ## Verification
 
 Run `npm run lint`, `npm run check` and `npm run build`. Start the production build with `npm start -- -H 127.0.0.1`. Run `npm test` in another terminal with Microsoft Edge installed and the original local seed. Use an isolated demo without simultaneous edits. Tests create temporary records and remove them afterwards. Activity log entries and sequence advances remain. Tests capture screenshots in screenshots, check sign-in, mobile dashboard and attendance width at 390px, export CSV and exercise authenticated APIs including restricted writes, marks publication and partial payment.
-
-## Screenshots
-
-[Administrator](screenshots/admin.png) · [Teacher](screenshots/teacher.png) · [Student](screenshots/student.png)
-
-| Area                  | Screenshots                                                                     |
-| --------------------- | ------------------------------------------------------------------------------- |
-| Public pages          | [Landing](screenshots/home.png) · [Login](screenshots/login.png)                |
-| Records               | [Students](screenshots/students.png) · [Attendance](screenshots/attendance.png) |
-| Academics and finance | [Examinations](screenshots/exams.png) · [Fees](screenshots/fees.png)            |
-| Small screens         | [Student dashboard in dark mode](screenshots/mobile.png)                        |
 
 ## Test results
 
