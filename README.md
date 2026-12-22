@@ -114,6 +114,8 @@ Run `npm run lint`, `npm run check` and `npm run build`. Start the production bu
 
 The local demo passed ESLint, strict TypeScript checks, the optimized production build, and the Edge integration suite. npm audit reported zero known vulnerabilities after dependency overrides. Recheck the overrides when upgrading Prisma or Next.js.
 
+Run `node tests/student-form.cjs` against the local demo on port 3000 to exercise student creation, editing and confirmed deletion through the UI. This separate Edge test passed locally.
+
 The suite uses browser interactions for navigation, invalid and valid login, both themes, search, status filtering, pagination, PDF rendering, CSV download and logout. It also exercises authenticated JSON endpoints for temporary student, teacher, course, subject, assignment, announcement, attendance, exam, marks and payment records. It checks rejected writes, duplicate attendance, publication visibility and the student's balance. Screenshots use fictional local seed data. Mobile and tablet checks use resized Edge viewports, not physical devices.
 
 ## GitHub and deployment
