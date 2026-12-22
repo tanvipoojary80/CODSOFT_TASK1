@@ -1,0 +1,199 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Department {
+ id Int @id @default(autoincrement())
+ name String @unique
+ relatedCourse Course[]
+ relatedTeacher Teacher[]
+}
+model Course {
+ id Int @id @default(autoincrement())
+ name String @unique
+ departmentId Int
+ department Department @relation(fields:[departmentId], references:[id], onDelete:Restrict)
+ @@index([departmentId])
+ relatedClass Class[]
+}
+model Semester {
+ id Int @id @default(autoincrement())
+ name String @unique
+ relatedClass Class[]
+}
+model Class {
+ id Int @id @default(autoincrement())
+ name String
+ courseId Int
+ course Course @relation(fields:[courseId], references:[id], onDelete:Restrict)
+ @@index([courseId])
+ semesterId Int
+ semester Semester @relation(fields:[semesterId], references:[id], onDelete:Restrict)
+ @@index([semesterId])
+ @@unique([courseId,semesterId,name])
+ relatedEnrollment Enrollment[]
+ relatedTeacherAssignment TeacherAssignment[]
+}
+model Subject {
+ id Int @id @default(autoincrement())
+ name String @unique
+ relatedTeacherAssignment TeacherAssignment[]
+}
+model Teacher {
+ id Int @id @default(autoincrement())
+ code String @unique
+ name String
+ email String @unique
+ phone String
+ departmentId Int
+ department Department @relation(fields:[departmentId], references:[id], onDelete:Restrict)
+ @@index([departmentId])
+ qualification String
+ specialization String
+ joiningDate String
+ status String
+ relatedTeacherAssignment TeacherAssignment[]
+ relatedUser User?
+}
+model Student {
+ id Int @id @default(autoincrement())
+ code String @unique
+ name String
+ email String @unique
+ phone String
+ birthDate String
+ gender String
+ address String
+ admissionDate String
+ guardian String
+ guardianPhone String
+ status String
+ relatedEnrollment Enrollment?
+ relatedAttendance Attendance[]
+ relatedMarks Marks[]
+ relatedStudentFee StudentFee[]
+ relatedUser User?
+}
+model Enrollment {
+ id Int @id @default(autoincrement())
+ studentId Int @unique
+ student Student @relation(fields:[studentId], references:[id], onDelete:Cascade)
+ @@index([studentId])
+ classId Int
+ class Class @relation(fields:[classId], references:[id], onDelete:Cascade)
+ @@index([classId])
+}
+model TeacherAssignment {
+ id Int @id @default(autoincrement())
+ teacherId Int
+ teacher Teacher @relation(fields:[teacherId], references:[id], onDelete:Restrict)
+ @@index([teacherId])
+ classId Int
+ class Class @relation(fields:[classId], references:[id], onDelete:Restrict)
+ @@index([classId])
+ subjectId Int
+ subject Subject @relation(fields:[subjectId], references:[id], onDelete:Restrict)
+ @@index([subjectId])
+ @@unique([classId,subjectId])
+ relatedAttendance Attendance[]
+ relatedExamSubject ExamSubject[]
+}
+model Attendance {
+ id Int @id @default(autoincrement())
+ assignmentId Int
+ assignment TeacherAssignment @relation(fields:[assignmentId], references:[id], onDelete:Restrict)
+ @@index([assignmentId])
+ studentId Int
+ student Student @relation(fields:[studentId], references:[id], onDelete:Restrict)
+ @@index([studentId])
+ date String
+ status String
+ @@unique([assignmentId,studentId,date])
+}
+model Examination {
+ id Int @id @default(autoincrement())
+ name String @unique
+ published String
+ relatedExamSubject ExamSubject[]
+}
+model ExamSubject {
+ id Int @id @default(autoincrement())
+ examinationId Int
+ examination Examination @relation(fields:[examinationId], references:[id], onDelete:Restrict)
+ @@index([examinationId])
+ assignmentId Int
+ assignment TeacherAssignment @relation(fields:[assignmentId], references:[id], onDelete:Restrict)
+ @@index([assignmentId])
+ date String
+ maximum Int
+ passing Int
+ @@unique([examinationId,assignmentId])
+ relatedMarks Marks[]
+}
+model Marks {
+ id Int @id @default(autoincrement())
+ examSubjectId Int
+ examSubject ExamSubject @relation(fields:[examSubjectId], references:[id], onDelete:Restrict)
+ @@index([examSubjectId])
+ studentId Int
+ student Student @relation(fields:[studentId], references:[id], onDelete:Restrict)
+ @@index([studentId])
+ score Int
+ remarks String
+ @@unique([examSubjectId,studentId])
+}
+model FeeStructure {
+ id Int @id @default(autoincrement())
+ name String @unique
+ amount Int
+ relatedStudentFee StudentFee[]
+}
+model StudentFee {
+ id Int @id @default(autoincrement())
+ studentId Int
+ student Student @relation(fields:[studentId], references:[id], onDelete:Restrict)
+ @@index([studentId])
+ feeStructureId Int
+ feeStructure FeeStructure @relation(fields:[feeStructureId], references:[id], onDelete:Restrict)
+ @@index([feeStructureId])
+ dueDate String
+ @@unique([studentId,feeStructureId])
+ relatedFeePayment FeePayment[]
+}
+model FeePayment {
+ id Int @id @default(autoincrement())
+ studentFeeId Int
+ studentFee StudentFee @relation(fields:[studentFeeId], references:[id], onDelete:Restrict)
+ @@index([studentFeeId])
+ amount Int
+ date String
+}
+model Announcement {
+ id Int @id @default(autoincrement())
+ title String
+ message String
+ audience String
+ priority String
+ date String
+}
+model ActivityLog {
+ id Int @id @default(autoincrement())
+ name String
+ date String
+}
+model User {
+ id Int @id @default(autoincrement())
+ email String @unique
+ hash String
+ role String
+ version Int @default(0)
+ studentId Int? @unique
+ student Student? @relation(fields:[studentId], references:[id], onDelete:Cascade)
+ @@index([studentId])
+ teacherId Int? @unique
+ teacher Teacher? @relation(fields:[teacherId], references:[id], onDelete:Cascade)
+ @@index([teacherId])
+}

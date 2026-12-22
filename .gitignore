@@ -1,0 +1,15 @@
+.pg*
+.env*
+!.env.example
+.next
+node_modules
+*.tsbuildinfo
+*.log
+next-env.d.ts
+.vercel/
+*.pem
+*.key
+*.dump
+*.backup
+playwright-report/
+test-results/

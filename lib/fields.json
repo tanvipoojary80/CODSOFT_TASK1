@@ -1,0 +1,101 @@
+{
+  "Department": {
+    "name": "text"
+  },
+  "Course": {
+    "name": "text",
+    "departmentId": "Department"
+  },
+  "Semester": {
+    "name": "text"
+  },
+  "Class": {
+    "name": "text",
+    "courseId": "Course",
+    "semesterId": "Semester"
+  },
+  "Subject": {
+    "name": "text"
+  },
+  "Teacher": {
+    "code": "text",
+    "name": "text",
+    "email": "email",
+    "phone": "text",
+    "departmentId": "Department",
+    "qualification": "text",
+    "specialization": "text",
+    "joiningDate": "date",
+    "status": "text"
+  },
+  "Student": {
+    "code": "text",
+    "name": "text",
+    "email": "email",
+    "phone": "text",
+    "birthDate": "date",
+    "gender": "text",
+    "address": "text",
+    "admissionDate": "date",
+    "guardian": "text",
+    "guardianPhone": "text",
+    "status": "text"
+  },
+  "Enrollment": {
+    "studentId": "Student",
+    "classId": "Class"
+  },
+  "TeacherAssignment": {
+    "teacherId": "Teacher",
+    "classId": "Class",
+    "subjectId": "Subject"
+  },
+  "Attendance": {
+    "assignmentId": "TeacherAssignment",
+    "studentId": "Student",
+    "date": "date",
+    "status": "text"
+  },
+  "Examination": {
+    "name": "text",
+    "published": "text"
+  },
+  "ExamSubject": {
+    "examinationId": "Examination",
+    "assignmentId": "TeacherAssignment",
+    "date": "date",
+    "maximum": "number",
+    "passing": "number"
+  },
+  "Marks": {
+    "examSubjectId": "ExamSubject",
+    "studentId": "Student",
+    "score": "number",
+    "remarks": "text"
+  },
+  "FeeStructure": {
+    "name": "text",
+    "amount": "number"
+  },
+  "StudentFee": {
+    "studentId": "Student",
+    "feeStructureId": "FeeStructure",
+    "dueDate": "date"
+  },
+  "FeePayment": {
+    "studentFeeId": "StudentFee",
+    "amount": "number",
+    "date": "date"
+  },
+  "Announcement": {
+    "title": "text",
+    "message": "text",
+    "audience": "text",
+    "priority": "text",
+    "date": "date"
+  },
+  "ActivityLog": {
+    "name": "text",
+    "date": "date"
+  }
+}
